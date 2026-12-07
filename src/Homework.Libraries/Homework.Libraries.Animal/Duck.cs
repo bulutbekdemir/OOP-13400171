@@ -17,7 +17,7 @@ public class Duck : Animal, ICanSpeak
 
     public string SesCikar()
     {
-        return $"{base.name}: Duck said {_sound} {base.Id} {_sound}"; 
+        return $"{base.Name}: Duck said {_sound} {base.Id} {_sound}"; 
     }
 }
 

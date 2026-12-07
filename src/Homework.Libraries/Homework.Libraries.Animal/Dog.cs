@@ -24,6 +24,6 @@ public class Dog : Animal, ICanSpeak
 
     public string SesCikar()
     {
-        return $"{base.name}: Dog said {_sound}";
+        return $"{base.Name}: Dog said {_sound}";
     }
 }

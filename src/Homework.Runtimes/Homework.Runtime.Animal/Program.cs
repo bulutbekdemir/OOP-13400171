@@ -77,7 +77,7 @@ RpcResponse HandleRequest(RpcRequest request)
         if(request.Name != null)
             name = request.Name;
         string sound = "IDK WHAT TO SAY"; 
-        if(request.Name != null)
+        if(request.Sound != null)
             sound = request.Sound;
         string? type = request.Type?.ToLowerInvariant();
         Animal animal;

@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Homework.Libraries/">
+    <Project Path="Homework.Libraries/Homework.Libraries.Animal/Homework.Libraries.Animal.csproj" />
+    <Project Path="Homework.Libraries/Homework.Libraries.Core/Homework.Libraries.Core.csproj" />
+  </Folder>
+</Solution>

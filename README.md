@@ -14,18 +14,6 @@ Proje yapısı:
 
 - Arayuz Tauri kullanir ve frontend kismi basic html/js kullanir.
 
-```mermaid
-flowchart TD
-    UI["Tauri arayüzü · HTML ve JavaScript"] --> Rust["Tauri komutları · Rust"]
-    Rust --> AnimalRuntime["Animal çalışma zamanı"]
-    Rust --> MunicipalityRuntime["Municipality çalışma zamanı"]
-    AnimalRuntime --> Animal["Animal kütüphanesi"]
-    MunicipalityRuntime --> Municipality["Municipality kütüphanesi"]
-    Animal --> Core["Core · Entity"]
-    Municipality --> Core
-    MunicipalityRuntime --> Core
-```
-
 ## AI Disclaimer 
 - Homework.Libraries altındaki kodun tamamı insan tarafindan yazilmis ve tasarlanmıstır.
 - Homework.Runtimes altındaki kodun bir kısmı AI destekli yazılmıştır.
@@ -33,6 +21,87 @@ flowchart TD
 - uı kısmındaki web kodu insan tarafından heavy AI destegi ile yazilmistir. 
 - README mermaid chartlari AI tarafindan olusturulmustur.
 
+
+## C# UML Class Diagrams
+
+### Animal
+
+```mermaid
+classDiagram
+    class Entity {
+        <<abstract>>
+        +Guid Id
+        +DateTime CreatedAt
+    }
+    class Animal {
+        <<abstract>>
+        +string Name
+        +bool RabiesVaccinated
+        +Animal(string name)
+        +IsVaccinatedAgainstRabies() string
+    }
+    class ICanSpeak {
+        <<interface>>
+        +SesCikar() string
+    }
+    class Dog {
+        -string _sound
+        +Dog(string name, string sound)
+        +IsVaccinatedAgainstRabies() string
+        +IsVaccinatedAgainstRabies(bool isGonna) string
+        +SesCikar() string
+    }
+    class Duck {
+        -string _sound
+        +Duck(string name, string sound)
+        +IsVaccinatedAgainstRabies() string
+        +SesCikar() string
+    }
+
+    Entity <|-- Animal
+    Animal <|-- Dog
+    Animal <|-- Duck
+    ICanSpeak <|.. Dog
+    ICanSpeak <|.. Duck
+```
+
+
+### Municipality
+
+```mermaid
+classDiagram
+    class Entity {
+        <<abstract>>
+        +Guid Id
+        +DateTime CreatedAt
+    }
+    class ITasimaAraci {
+        <<interface>>
+        +int Capacity
+        +string RouteNumber
+        +YolcuAl() string
+        +UcretTahsilEt() string
+    }
+    class Bus {
+        +int Capacity
+        +string RouteNumber
+        +Bus(int capacity, string routeNumber)
+        +YolcuAl() string
+        +UcretTahsilEt() string
+    }
+    class Metro {
+        +int Capacity
+        +string RouteNumber
+        +Metro(int capacity, string routeNumber)
+        +YolcuAl() string
+        +UcretTahsilEt() string
+    }
+
+    Entity <|-- Bus
+    Entity <|-- Metro
+    ITasimaAraci <|.. Bus
+    ITasimaAraci <|.. Metro
+```
 
 ## Kurulum ve çalıştırma
 
@@ -83,4 +152,16 @@ sequenceDiagram
     Runtime-->>Tauri: stdout üzerinden JSON yanıtı
     Tauri-->>Page: İstek sonucu
     Page-->>User: Araç seçeneği veya hata mesajı
+```
+
+```mermaid
+flowchart TD
+    UI["Tauri arayüzü · HTML ve JavaScript"] --> Rust["Tauri komutları · Rust"]
+    Rust --> AnimalRuntime["Animal çalışma zamanı"]
+    Rust --> MunicipalityRuntime["Municipality çalışma zamanı"]
+    AnimalRuntime --> Animal["Animal kütüphanesi"]
+    MunicipalityRuntime --> Municipality["Municipality kütüphanesi"]
+    Animal --> Core["Core · Entity"]
+    Municipality --> Core
+    MunicipalityRuntime --> Core
 ```

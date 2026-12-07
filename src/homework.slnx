@@ -2,8 +2,10 @@
   <Folder Name="/Homework.Libraries/">
     <Project Path="Homework.Libraries/Homework.Libraries.Animal/Homework.Libraries.Animal.csproj" />
     <Project Path="Homework.Libraries/Homework.Libraries.Core/Homework.Libraries.Core.csproj" />
+    <Project Path="Homework.Libraries/Homework.Libraries.Municipality/Homework.Libraries.Municipality.csproj" />
   </Folder>
   <Folder Name="/Homework.Runtimes/">
     <Project Path="Homework.Runtimes/Homework.Runtime.Animal/Homework.Runtime.Animal.csproj" />
+    <Project Path="Homework.Runtimes/Homework.Runtime.Municipality/Homework.Runtime.Municipality.csproj" />
   </Folder>
 </Solution>

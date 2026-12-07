@@ -84,3 +84,8 @@ document.querySelector("#check").addEventListener("click", () => {
     return data.status;
   });
 });
+
+showResult(async () => {
+  await refreshAnimals();
+  return "";
+});src/ui/ui/src/animals.js

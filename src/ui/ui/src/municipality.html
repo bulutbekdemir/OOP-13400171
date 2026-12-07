@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Municipality Transport</title>
+    <script type="module" src="./municipality.js"></script>
+  </head>
+  <body>
+    <h1>Municipality Transport</h1>
+
+    <a href="./index.html">Back to start</a>
+
+    <form id="add-vehicle">
+      <label>
+        Vehicle
+        <select id="type">
+          <option value="bus">Bus</option>
+          <option value="metro">Metro</option>
+        </select>
+      </label>
+
+      <label>
+        Route number
+        <input id="route" placeholder="M2" required>
+      </label>
+
+      <label>
+        Capacity
+        <input id="capacity" type="number" min="1" max="2147483647" step="1" required>
+      </label>
+
+      <button type="submit">Add vehicle</button>
+    </form>
+
+    <h2>Vehicles</h2>
+
+    <label>
+      Selected vehicle
+      <select id="vehicles" size="5"></select>
+    </label>
+
+    <button id="board" type="button">Board passenger</button>
+    <button id="charge" type="button">Collect fare</button>
+
+    <p id="result" role="status"></p>
+  </body>
+</html>

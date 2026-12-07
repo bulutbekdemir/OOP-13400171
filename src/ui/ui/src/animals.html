@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Animal Homework</title>
+    <style>
+      body { font: 16px system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+      form, .actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; }
+      label { display: grid; gap: .25rem; }
+      button, input, select { font: inherit; padding: .35rem; }
+      #animals { width: 100%; box-sizing: border-box; }
+      #result { white-space: pre-wrap; }
+    </style>
+    <script type="module" src="./animals.js"></script>
+  </head>
+  <body>
+    <h1>Animal Homework</h1>
+    <a href="./index.html">Back to start</a>
+    <form id="add-animal">
+      <label>Type
+        <select id="type">
+          <option value="dog">Dog</option>
+          <option value="duck">Duck</option>
+        </select>
+      </label>
+      <label>Name <input id="name" required></label>
+      <label>Sound <input id="sound" placeholder="Optional"></label>
+      <label>
+        <input type="checkbox" id="vaccinated">
+        Dog is vaccinated against rabies
+      </label>
+      <button>Add animal</button>
+    </form>
+
+    <h2>Animals</h2>
+    <label>Selected animal <select id="animals" size="5"></select></label>
+
+    <p>
+      <label>Vaccination plan for a dog
+        <select id="plan">
+          <option value="">Use normal check</option>
+          <option value="yes">Planned</option>
+          <option value="no">Unplanned</option>
+        </select>
+      </label>
+    </p>
+
+    <div class="actions">
+      <button id="speak">Speak</button>
+      <button id="check">Check vaccination</button>
+    </div>
+
+    <p id="result" role="status"></p>
+  </body>
+</html>

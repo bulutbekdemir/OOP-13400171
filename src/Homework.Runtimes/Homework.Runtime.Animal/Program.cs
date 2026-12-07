@@ -1,37 +1,6 @@
 ﻿using System.Text.Json;
 using Homework.Libraries.Animal;
-
-/// <summary>
-/// RPC request comes from Tauri
-/// </summary>
-public record RpcRequest(
-    string Id,
-    string Action,
-    string? Type = null,
-    string? Name = null,
-    string? Sound = null,
-    Guid? TargetId = null,
-    bool? IsGonna = null
-);
-
-public record AnimalObjModel(
-    Guid Id,
-    string Type,
-    string Name,
-    string SoundResult,
-    string VaccinationStatus
-);
-
-/// <summary>
-/// RPC response sent out from .NET
-/// </summary>
-public record RpcResponse(
-    string Id,
-    bool Ok,
-    object? Data = null,
-    string? Error = null
-);
-
+using Homework.Runtime.Animal;
 
 var animals = new Dictionary<Guid, Animal>();
 var jsonOptions = new JsonSerializerOptions
@@ -83,7 +52,10 @@ RpcResponse HandleRequest(RpcRequest request)
         Animal animal;
 
         if (type == "dog")
+        {
             animal = new Dog(name, sound);
+            animal.RabiesVaccinated = request.RabiesVaccinated;
+        }
         else if (type == "duck")
             animal = new Duck(name, sound);
         else

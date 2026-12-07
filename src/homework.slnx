@@ -3,4 +3,7 @@
     <Project Path="Homework.Libraries/Homework.Libraries.Animal/Homework.Libraries.Animal.csproj" />
     <Project Path="Homework.Libraries/Homework.Libraries.Core/Homework.Libraries.Core.csproj" />
   </Folder>
+  <Folder Name="/Homework.Runtimes/">
+    <Project Path="Homework.Runtimes/Homework.Runtime.Animal/Homework.Runtime.Animal.csproj" />
+  </Folder>
 </Solution>
